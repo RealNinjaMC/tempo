@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"Segoe UI",system-ui,sans-serif}
+svg text{font-size:15px;fill:#1d2140}
+.b{fill:#dbeafe;stroke:#2563eb;stroke-width:2}
+.d{fill:#fff7ed;stroke:#ea580c;stroke-width:2}
+.t{fill:#1d2140}
+.tw{fill:#fff;font-weight:700}
+.a{stroke:#1d2140;stroke-width:2;fill:none;marker-end:url(#m)}
+.s{font-size:13px;fill:#6b7090}
+</style></head><body>
+<svg width="800" height="540" viewBox="0 -15 800 525" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2140"/></marker></defs>
+<rect x="320" y="10" width="160" height="40" rx="20" class="t"/><text x="400" y="36" text-anchor="middle" class="tw">Start / Open app</text>
+<line x1="400" y1="50" x2="400" y2="75" class="a"/>
+<rect x="290" y="78" width="220" height="44" rx="8" class="b"/><text x="400" y="105" text-anchor="middle">Load saved data (localStorage)</text>
+<line x1="400" y1="122" x2="400" y2="147" class="a"/>
+<polygon points="400,150 520,192 400,234 280,192" class="d"/><text x="400" y="190" text-anchor="middle">User action?</text><text x="400" y="208" text-anchor="middle" class="s">(choose tab)</text>
+<path d="M280,192 H110 V265" class="a"/><text x="190" y="184" class="s">Timetable</text>
+<path d="M400,234 V265" class="a"/><text x="408" y="254" class="s">Deadlines</text>
+<path d="M520,192 H690 V265" class="a"/><text x="560" y="184" class="s">Study Plan</text>
+<rect x="20" y="268" width="180" height="58" rx="8" class="b"/><text x="110" y="292" text-anchor="middle">Add class</text><text x="110" y="312" text-anchor="middle" class="s">check time + clash</text>
+<rect x="300" y="268" width="200" height="58" rx="8" class="b"/><text x="400" y="292" text-anchor="middle">Add deadline</text><text x="400" y="312" text-anchor="middle" class="s">marks %, hours, due date</text>
+<rect x="590" y="268" width="200" height="58" rx="8" class="b"/><text x="690" y="292" text-anchor="middle">Find free slots</text><text x="690" y="312" text-anchor="middle" class="s">sort + merge intervals</text>
+<path d="M110,326 V360 H300" class="a"/>
+<line x1="400" y1="326" x2="400" y2="347" class="a"/>
+<rect x="300" y="350" width="200" height="50" rx="8" class="b"/><text x="400" y="372" text-anchor="middle">Compute priority score</text><text x="400" y="390" text-anchor="middle" class="s">push into max-heap</text>
+<line x1="690" y1="326" x2="690" y2="347" class="a"/>
+<rect x="590" y="350" width="200" height="50" rx="8" class="b"/><text x="690" y="372" text-anchor="middle">Greedy allocation</text><text x="690" y="390" text-anchor="middle" class="s">urgent task → earliest slot</text>
+<path d="M500,375 H587" class="a"/>
+<line x1="400" y1="400" x2="400" y2="425" class="a"/>
+<path d="M690,400 V450 H502" class="a"/>
+<rect x="300" y="428" width="200" height="44" rx="8" class="b"/><text x="400" y="448" text-anchor="middle">Save + show Dashboard</text><text x="400" y="465" text-anchor="middle" class="s">Do Next, Today, plan</text>
+<path d="M300,450 H60 V470" class="a"/>
+<rect x="5" y="472" width="200" height="26" rx="13" class="t"/><text x="105" y="490" text-anchor="middle" class="tw" style="font-size:13px">Reminder check every 60 s</text>
+</svg></body></html>

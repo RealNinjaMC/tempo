@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"Segoe UI",system-ui,sans-serif}
+.wrap{width:800px;height:540px;box-sizing:border-box;padding:22px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px}
+.layer{border-radius:12px;padding:14px 16px;color:#1d2140}
+.ui{background:#dbeafe;border:2px solid #2563eb}
+.logic{background:#e0f2fe;border:2px solid #0369a1}
+.data{background:#dcfce7;border:2px solid #16a34a}
+h3{margin:0 0 8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;border:1px solid #d6d8e8}
+.chip b{display:block;font-size:13px}
+.arrow{text-align:center;font-size:13px;color:#6b7090;margin:-6px 0}
+</style></head><body><div class="wrap">
+<div class="layer ui"><h3>Presentation layer — index.html + styles.css + app.js</h3>
+<div class="chips"><div class="chip"><b>Dashboard</b>stats, Do Next, Today</div><div class="chip"><b>Timetable</b>weekly grid, add class</div><div class="chip"><b>Deadlines</b>add / done / delete</div><div class="chip"><b>Study Plan</b>7-day schedule</div><div class="chip"><b>Reminders</b>toast + browser notification</div></div></div>
+<div class="arrow">▼ calls pure functions &nbsp;·&nbsp; ▲ returns ranked lists, slots, plan, alerts</div>
+<div class="row">
+<div class="layer logic" style="flex:2"><h3>Logic layer — scheduler.js</h3>
+<div class="chips"><div class="chip"><b>priorityScore()</b>urgency · marks · effort</div><div class="chip"><b>rankTasks()</b>heap ordering</div><div class="chip"><b>mergeIntervals()</b>sort + merge</div><div class="chip"><b>findFreeSlots()</b>gaps between classes</div><div class="chip"><b>buildStudyPlan()</b>greedy allocation</div><div class="chip"><b>getAlerts()</b>overdue / due soon</div></div></div>
+<div class="layer logic" style="flex:1"><h3>priorityQueue.js</h3>
+<div class="chips"><div class="chip"><b>Binary heap</b>push O(log n)<br>pop O(log n)<br>peek O(1)</div></div></div>
+</div>
+<div class="arrow">▼ save &nbsp;·&nbsp; ▲ load</div>
+<div class="layer data"><h3>Data layer — storage.js → browser localStorage (JSON)</h3>
+<div class="chips"><div class="chip"><b>classes[ ]</b>subject, day, start, end, room</div><div class="chip"><b>tasks[ ]</b>title, subject, type, due, weight, estHours, done</div><div class="chip"><b>settings</b>study window, max session</div><div class="chip"><b>notified{ }</b>reminders already shown</div></div></div>
+</div></body></html>

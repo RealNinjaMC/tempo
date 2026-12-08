@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempo – Smart Timetable &amp; Deadline Planner</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="logo.svg" alt="" />
+      <div>
+        <h1>Tempo</h1>
+        <p>Smart Timetable &amp; Deadline Planner</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-notify" class="btn ghost">Enable reminders</button>
+      <button id="btn-sample" class="btn ghost">Load sample data</button>
+      <button id="btn-export" class="btn ghost">Export</button>
+      <label class="btn ghost file-btn">Import<input id="file-import" type="file" accept="application/json" hidden /></label>
+      <button id="btn-clear" class="btn ghost danger">Clear all</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="timetable">Timetable</button>
+    <button class="tab" data-view="deadlines">Deadlines</button>
+    <button class="tab" data-view="plan">Study Plan</button>
+  </nav>
+
+  <main>
+    <!-- ============ DASHBOARD ============ -->
+    <section id="view-dashboard" class="view active">
+      <div class="stats">
+        <div class="stat"><span id="stat-pending">0</span><label>Pending tasks</label></div>
+        <div class="stat warn"><span id="stat-soon">0</span><label>Due in 24 hours</label></div>
+        <div class="stat bad"><span id="stat-overdue">0</span><label>Overdue</label></div>
+        <div class="stat good"><span id="stat-done">0</span><label>Completed</label></div>
+      </div>
+
+      <div id="alert-box"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Do Next</h2>
+          <p class="hint">Ranked by the priority queue: deadline, marks and effort.</p>
+          <ol id="do-next" class="rank-list"></ol>
+        </div>
+        <div class="card">
+          <h2>Today</h2>
+          <p class="hint" id="today-label"></p>
+          <ul id="today-list" class="timeline"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMETABLE ============ -->
+    <section id="view-timetable" class="view">
+      <div class="card">
+        <h2>Add a class</h2>
+        <form id="form-class" class="form-row">
+          <input name="subject" placeholder="Subject (e.g. Data Structures)" required maxlength="40" />
+          <select name="day" required>
+            <option value="1">Monday</option><option value="2">Tuesday</option>
+            <option value="3">Wednesday</option><option value="4">Thursday</option>
+            <option value="5">Friday</option><option value="6">Saturday</option>
+            <option value="0">Sunday</option>
+          </select>
+          <input name="start" type="time" value="09:00" required />
+          <input name="end" type="time" value="10:00" required />
+          <input name="room" placeholder="Room (optional)" maxlength="20" />
+          <button class="btn">Add class</button>
+        </form>
+        <p id="class-error" class="error"></p>
+      </div>
+      <div class="card">
+        <h2>Weekly timetable</h2>
+        <div id="week-grid" class="week-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ DEADLINES ============ -->
+    <section id="view-deadlines" class="view">
+      <div class="card">
+        <h2>Add a deadline</h2>
+        <form id="form-task" class="form-grid">
+          <label>Title<input name="title" placeholder="e.g. DBMS Assignment 2" required maxlength="60" /></label>
+          <label>Subject<input name="subject" list="subject-list" placeholder="Subject" maxlength="40" /></label>
+          <label>Type
+            <select name="type">
+              <option>Assignment</option><option>Exam</option><option>Lab Record</option>
+              <option>Project</option><option>Quiz</option><option>Other</option>
+            </select>
+          </label>
+          <label>Due date &amp; time<input name="due" type="datetime-local" required /></label>
+          <label>Weightage (% of marks)<input name="weight" type="number" min="0" max="100" value="10" required /></label>
+          <label>Estimated hours<input name="estHours" type="number" min="0.5" max="100" step="0.5" value="2" required /></label>
+          <button class="btn">Add deadline</button>
+        </form>
+        <datalist id="subject-list"></datalist>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>All deadlines</h2>
+          <select id="task-filter">
+            <option value="pending">Pending</option>
+            <option value="done">Completed</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ STUDY PLAN ============ -->
+    <section id="view-plan" class="view">
+      <div class="card">
+        <h2>Auto study plan (next 7 days)</h2>
+        <p class="hint">Finds free time between your classes and fills it with the most important work first.</p>
+        <form id="form-settings" class="form-row">
+          <label>Study from<input name="dayStart" type="time" required /></label>
+          <label>Study until<input name="dayEnd" type="time" required /></label>
+          <label>Max session (min)<input name="maxBlock" type="number" min="30" max="240" step="15" required /></label>
+          <button class="btn">Regenerate plan</button>
+        </form>
+      </div>
+      <div id="plan-warnings"></div>
+      <div id="plan-days" class="plan-days"></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="js/priorityQueue.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

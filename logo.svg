@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tempo logo">
+  <defs>
+    <linearGradient id="tempo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="tempo-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#tempo-bg)"/>
+  <rect x="24" y="18" width="464" height="200" rx="100" fill="url(#tempo-gloss)"/>
+  <g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round">
+    <path d="M371.2 189.5A133 133 0 1 1 256 123"/>
+    <path d="M186 206H326M256 206V336"/>
+  </g>
+  <circle cx="322.5" cy="140.8" r="17" fill="#bae6fd"/>
+</svg>

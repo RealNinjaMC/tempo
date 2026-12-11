@@ -18,4 +18,4 @@ Open `index.html` in any browser. Run the tests with `node tests/run-tests.js`.
 
 ## Team
 
-Tharun Ramesh (R25EF295), Tejas Sandeesh (R25EF290), Vishnu Haridasan (R25EF312). B.Tech CSE, Section F. Guide: Dr. Ashwin Kumar U M.
+Tharun Ramesh (R25EF295), Tejas Sandeesh (R25EF290), Vishnu Haridasan (R25EF312), Vikas Girgavi (R25EF310). B.Tech CSE, Section F. Guide: Dr. Ashwin Kumar U M.
